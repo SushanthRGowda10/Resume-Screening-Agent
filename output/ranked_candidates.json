@@ -1,0 +1,491 @@
+[
+    {
+        "name": "Bob Coder",
+        "email": "bob.coder@example.com",
+        "skills": [
+            "Python",
+            "Django",
+            "Flask",
+            "scikit-learn",
+            "SQL",
+            "Docker",
+            "Git",
+            "LLM APIs",
+            "OpenAI",
+            "Groq",
+            "NLP"
+        ],
+        "years_of_experience": 5.0,
+        "education": [
+            "MS in Computer Science, Tech Institute, 2020"
+        ],
+        "llm_score": 92,
+        "similarity_score": 30.93,
+        "final_score": 73.68,
+        "justification": "The candidate has a strong alignment with the job description, possessing most of the required skills and technologies, but lacks experience in a few areas such as FastAPI, PostgreSQL, and specific key concepts like RESTful APIs and clean architecture.",
+        "matched_skills": [
+            "Python",
+            "Django",
+            "Flask",
+            "scikit-learn",
+            "SQL",
+            "Docker",
+            "Git",
+            "LLM APIs",
+            "OpenAI",
+            "Groq",
+            "NLP"
+        ],
+        "missing_skills": [
+            "FastAPI",
+            "PostgreSQL",
+            "PyTorch",
+            "RESTful APIs",
+            "clean architecture",
+            "performance tuning",
+            "unit testing"
+        ],
+        "resume_file": "resume_02_bob_coder.docx",
+        "rank": 1
+    },
+    {
+        "name": "Grace Machine Learning",
+        "email": "grace.ml@example.com",
+        "skills": [
+            "Python",
+            "PyTorch",
+            "scikit-learn",
+            "FastAPI",
+            "LLM APIs",
+            "OpenAI",
+            "Groq",
+            "HuggingFace",
+            "Docker",
+            "NLP",
+            "Machine Learning",
+            "Git"
+        ],
+        "years_of_experience": 4.0,
+        "education": [
+            "PhD, Computer Science, Tech University, 2022"
+        ],
+        "llm_score": 95,
+        "similarity_score": 19.54,
+        "final_score": 72.36,
+        "justification": "The candidate has a strong alignment with the job description due to their expertise in Python, AI/ML integrations, and relevant technologies, but lacks experience with specific backend frameworks and databases.",
+        "matched_skills": [
+            "Python",
+            "PyTorch",
+            "scikit-learn",
+            "FastAPI",
+            "LLM APIs",
+            "OpenAI",
+            "Docker",
+            "Git"
+        ],
+        "missing_skills": [
+            "PostgreSQL",
+            "SQL",
+            "Flask",
+            "Django"
+        ],
+        "resume_file": "resume_07_grace_ml.pdf",
+        "rank": 2
+    },
+    {
+        "name": "Karen Backend Engineer",
+        "email": "karen.back@example.com",
+        "skills": [
+            "Python",
+            "Flask",
+            "FastAPI",
+            "PostgreSQL",
+            "AWS",
+            "Docker",
+            "Git",
+            "REST APIs",
+            "SQL",
+            "System Architecture"
+        ],
+        "years_of_experience": 8.0,
+        "education": [
+            "BS in Software Engineering, Tech State, 2016"
+        ],
+        "llm_score": 90,
+        "similarity_score": 28.4,
+        "final_score": 71.52,
+        "justification": "The candidate's profile shows strong alignment with the required skills and technologies, but lacks specific experience with AI/ML integrations and containerization deployment tools like Kubernetes.",
+        "matched_skills": [
+            "Python",
+            "Flask",
+            "FastAPI",
+            "PostgreSQL",
+            "Docker",
+            "Git",
+            "SQL",
+            "REST APIs"
+        ],
+        "missing_skills": [
+            "scikit-learn",
+            "PyTorch",
+            "LLM APIs",
+            "Kubernetes"
+        ],
+        "resume_file": "resume_11_karen_backend.docx",
+        "rank": 3
+    },
+    {
+        "name": "Alice Developer",
+        "email": "alice.dev@example.com",
+        "skills": [
+            "Python",
+            "FastAPI",
+            "PostgreSQL",
+            "Docker",
+            "Git",
+            "RESTful APIs",
+            "SQL",
+            "Unit Testing"
+        ],
+        "years_of_experience": 6.0,
+        "education": [
+            "BS in Computer Science, State University, 2019"
+        ],
+        "llm_score": 90,
+        "similarity_score": 28.29,
+        "final_score": 71.49,
+        "justification": "The candidate's profile shows strong alignment with the job description, having most of the required skills and technologies, but lacks experience with certain AI/ML integrations and backend frameworks.",
+        "matched_skills": [
+            "Python",
+            "FastAPI",
+            "PostgreSQL",
+            "Docker",
+            "Git",
+            "RESTful APIs",
+            "SQL",
+            "Unit Testing"
+        ],
+        "missing_skills": [
+            "Django",
+            "Flask",
+            "scikit-learn",
+            "PyTorch",
+            "LLM APIs"
+        ],
+        "resume_file": "resume_01_alice_dev.pdf",
+        "rank": 4
+    },
+    {
+        "name": "Dave Engineer",
+        "email": "dave.eng@example.com",
+        "skills": [
+            "Java",
+            "Spring Boot",
+            "MySQL",
+            "Docker",
+            "Kubernetes",
+            "Python",
+            "Git",
+            "Microservices"
+        ],
+        "years_of_experience": 7.0,
+        "education": [
+            "BS in Software Engineering, Apex University, 2017"
+        ],
+        "llm_score": 60,
+        "similarity_score": 20.43,
+        "final_score": 48.13,
+        "justification": "The candidate has some relevant skills like Python, Docker, and Git, but lacks expertise in required backend frameworks, databases, and AI/ML integrations, resulting in a moderate alignment score.",
+        "matched_skills": [
+            "Python",
+            "Docker",
+            "Git"
+        ],
+        "missing_skills": [
+            "FastAPI",
+            "Django",
+            "Flask",
+            "PostgreSQL",
+            "SQL",
+            "scikit-learn",
+            "PyTorch",
+            "LLM APIs"
+        ],
+        "resume_file": "resume_04_dave_engineer.pdf",
+        "rank": 5
+    },
+    {
+        "name": "Carol Analyst",
+        "email": "carol.analyst@example.com",
+        "skills": [
+            "Python",
+            "Pandas",
+            "Django",
+            "SQL",
+            "Excel",
+            "Data Analysis",
+            "Git"
+        ],
+        "years_of_experience": 2.0,
+        "education": [
+            "BS in Mathematics, City College, 2023"
+        ],
+        "llm_score": 60,
+        "similarity_score": 11.91,
+        "final_score": 45.57,
+        "justification": "The candidate has a strong foundation in Python and some relevant backend skills, but lacks experience and skills in key areas such as containerization, AI/ML integrations, and database optimization, and also falls short of the required years of experience.",
+        "matched_skills": [
+            "Python",
+            "Django",
+            "SQL",
+            "Git"
+        ],
+        "missing_skills": [
+            "FastAPI",
+            "Flask",
+            "PostgreSQL",
+            "Docker",
+            "scikit-learn",
+            "PyTorch",
+            "LLM APIs"
+        ],
+        "resume_file": "resume_03_carol_analyst.txt",
+        "rank": 6
+    },
+    {
+        "name": "Jack",
+        "email": "jack.devops@example.com",
+        "skills": [
+            "AWS",
+            "Kubernetes",
+            "Terraform",
+            "Docker",
+            "Python scripting",
+            "CI/CD pipelines",
+            "Git",
+            "Linux Administration"
+        ],
+        "years_of_experience": 5.0,
+        "education": [
+            "BS in Information Technology, PolyTech, 2019"
+        ],
+        "llm_score": 60,
+        "similarity_score": 8.22,
+        "final_score": 44.46,
+        "justification": "The candidate has some relevant skills like Python and Docker, but lacks expertise in key areas such as backend frameworks, databases, and AI/ML integrations, resulting in a moderate alignment score.",
+        "matched_skills": [
+            "Python",
+            "Docker",
+            "Git"
+        ],
+        "missing_skills": [
+            "FastAPI",
+            "Django",
+            "Flask",
+            "PostgreSQL",
+            "SQL",
+            "scikit-learn",
+            "PyTorch",
+            "NLP tools",
+            "LLM APIs"
+        ],
+        "resume_file": "resume_10_jack_devops.pdf",
+        "rank": 7
+    },
+    {
+        "name": "Hank",
+        "email": "hank.front@example.com",
+        "skills": [
+            "React",
+            "TypeScript",
+            "CSS",
+            "Node.js",
+            "Python",
+            "Git",
+            "Webpack",
+            "Responsive Design"
+        ],
+        "years_of_experience": 3.0,
+        "education": [
+            "BS in Computer Science, Science Univ, 2022"
+        ],
+        "llm_score": 20,
+        "similarity_score": 13.17,
+        "final_score": 17.95,
+        "justification": "The candidate has a strong educational background and some relevant skills like Python and Git, but lacks most of the required backend development and AI/ML skills, resulting in a low alignment score.",
+        "matched_skills": [
+            "Python",
+            "Git"
+        ],
+        "missing_skills": [
+            "FastAPI",
+            "Django",
+            "Flask",
+            "PostgreSQL",
+            "SQL",
+            "Docker",
+            "scikit-learn",
+            "PyTorch",
+            "LLM APIs"
+        ],
+        "resume_file": "resume_08_hank_frontend.docx",
+        "rank": 8
+    },
+    {
+        "name": "Eve Designer",
+        "email": "eve.design@example.com",
+        "skills": [
+            "Figma",
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "UI/UX Design",
+            "Adobe Creative Suite",
+            "Responsive Design"
+        ],
+        "years_of_experience": 3.0,
+        "education": [
+            "BFA in Graphic Design, Art Academy, 2021"
+        ],
+        "llm_score": 0,
+        "similarity_score": 4.5,
+        "final_score": 1.35,
+        "justification": "The candidate's skills and education do not align with the job requirements, lacking any relevant programming languages, backend frameworks, databases, or AI/ML integrations.",
+        "matched_skills": [],
+        "missing_skills": [
+            "Python",
+            "FastAPI",
+            "Django",
+            "Flask",
+            "PostgreSQL",
+            "SQL",
+            "Docker",
+            "Git",
+            "LLM APIs",
+            "scikit-learn",
+            "PyTorch",
+            "NLP tools"
+        ],
+        "resume_file": "resume_05_eve_designer.docx",
+        "rank": 9
+    },
+    {
+        "name": "Frank Recruiter",
+        "email": "frank.hr@example.com",
+        "skills": [
+            "HR recruiting",
+            "Communication",
+            "MS Excel",
+            "Talent Acquisition",
+            "Sourcing",
+            "Applicant Tracking Systems"
+        ],
+        "years_of_experience": 4.0,
+        "education": [
+            "BA in Human Resources, Metro College, 2020"
+        ],
+        "llm_score": 0,
+        "similarity_score": 3.3,
+        "final_score": 0.99,
+        "justification": "The candidate's profile does not match the job description at all, with no relevant technical skills or experience in Python, backend development, or AI/ML integrations, and their education is in Human Resources, not Computer Science or a related field.",
+        "matched_skills": [],
+        "missing_skills": [
+            "Python",
+            "FastAPI",
+            "Django",
+            "Flask",
+            "PostgreSQL",
+            "SQL",
+            "Docker",
+            "Git",
+            "LLM APIs",
+            "scikit-learn",
+            "PyTorch",
+            "NLP tools",
+            "RESTful APIs",
+            "clean architecture",
+            "performance tuning",
+            "unit testing"
+        ],
+        "resume_file": "resume_06_frank_recruiter.txt",
+        "rank": 10
+    },
+    {
+        "name": "Ivy Accountant",
+        "email": "ivy.cpa@example.com",
+        "skills": [
+            "Accounting",
+            "Tax Preparation",
+            "CPA",
+            "QuickBooks",
+            "Excel Auditing",
+            "Financial Reporting"
+        ],
+        "years_of_experience": 10.0,
+        "education": [
+            "BS in Accounting, Business School, 2014"
+        ],
+        "llm_score": 0,
+        "similarity_score": 3.29,
+        "final_score": 0.99,
+        "justification": "The candidate's profile does not match the job description at all, with no relevant technical skills or experience in Python, backend development, or AI/ML integrations, and their education is in accounting rather than a technical field.",
+        "matched_skills": [],
+        "missing_skills": [
+            "Python",
+            "FastAPI",
+            "Django",
+            "Flask",
+            "PostgreSQL",
+            "SQL",
+            "Docker",
+            "Git",
+            "LLM APIs",
+            "scikit-learn",
+            "PyTorch",
+            "NLP tools"
+        ],
+        "resume_file": "resume_09_ivy_accountant.txt",
+        "rank": 11
+    },
+    {
+        "name": "Leo Marketing",
+        "email": "leo.mark@example.com",
+        "skills": [
+            "SEO",
+            "Google Analytics",
+            "Content Strategy",
+            "Digital Marketing",
+            "Social Media Campaigns",
+            "Copywriting"
+        ],
+        "years_of_experience": 2.0,
+        "education": [
+            "BA in Communications, Media College, 2023"
+        ],
+        "llm_score": 0,
+        "similarity_score": 2.94,
+        "final_score": 0.88,
+        "justification": "The candidate's skills and experience do not align with the job requirements, lacking any relevant technical skills for a Senior Python Backend Developer role.",
+        "matched_skills": [],
+        "missing_skills": [
+            "Python",
+            "FastAPI",
+            "Django",
+            "Flask",
+            "PostgreSQL",
+            "SQL",
+            "Docker",
+            "Git",
+            "LLM APIs",
+            "scikit-learn",
+            "PyTorch",
+            "NLP tools",
+            "RESTful APIs",
+            "clean architecture",
+            "performance tuning",
+            "unit testing"
+        ],
+        "resume_file": "resume_12_leo_marketing.txt",
+        "rank": 12
+    }
+]
