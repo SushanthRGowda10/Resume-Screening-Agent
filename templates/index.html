@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Screening Agent - Rooman Challenge</title>
+    <!-- Modern Google Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #0b0c10;
+            --surface-color: rgba(22, 24, 33, 0.7);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --primary-glow: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
+            --primary-color: #a855f7;
+            --secondary-color: #6366f1;
+            --text-main: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --accent-success: #10b981;
+            --accent-danger: #ef4444;
+            --accent-warning: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(168, 85, 247, 0.12) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(99, 102, 241, 0.12) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Unique IDs and classes for testing and clarity */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo-section h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: var(--primary-glow);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-section p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-top: 0.2rem;
+        }
+
+        .badge-live {
+            background: rgba(168, 85, 247, 0.15);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            color: #d8b4fe;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .badge-live::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-success);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--accent-success);
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.9); opacity: 0.6; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.9); opacity: 0.6; }
+        }
+
+        main {
+            display: grid;
+            grid-template-columns: 1.1fr 1.9fr;
+            gap: 2rem;
+            flex: 1;
+        }
+
+        /* Glassmorphic card base styling */
+        .glass-card {
+            background: var(--surface-color);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.75rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 0.75rem;
+        }
+
+        /* Input fields and sliders styling */
+        .form-group {
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        textarea {
+            width: 100%;
+            height: 180px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-main);
+            padding: 0.8rem;
+            font-size: 0.9rem;
+            resize: none;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        textarea:focus {
+            border-color: var(--primary-color);
+        }
+
+        .slider-container {
+            background: rgba(0, 0, 0, 0.15);
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .slider-val {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--primary-color);
+            height: 6px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            outline: none;
+        }
+
+        /* File dropzone styling */
+        .dropzone {
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+            padding: 2rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            background: rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .dropzone:hover, .dropzone.dragover {
+            border-color: var(--primary-color);
+            background: rgba(168, 85, 247, 0.05);
+        }
+
+        .dropzone svg {
+            width: 48px;
+            height: 48px;
+            color: var(--text-secondary);
+            transition: color 0.2s;
+        }
+
+        .dropzone:hover svg {
+            color: var(--primary-color);
+        }
+
+        .dropzone p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        #file-count {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--accent-success);
+        }
+
+        /* Buttons and processing indicators */
+        button {
+            width: 100%;
+            background: var(--primary-glow);
+            border: none;
+            color: white;
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.1s, opacity 0.2s;
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+        }
+
+        button:hover {
+            opacity: 0.95;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        /* Right panel layouts */
+        .right-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            height: 100%;
+        }
+
+        /* Table design styles */
+        .table-container {
+            overflow-x: auto;
+            flex: 1;
+            min-height: 350px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            padding: 1rem;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-color);
+            font-weight: 600;
+        }
+
+        td {
+            padding: 1rem;
+            font-size: 0.9rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            transition: background 0.15s;
+        }
+
+        tbody tr {
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        tbody tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        tbody tr.selected {
+            background: rgba(168, 85, 247, 0.08);
+            border-left: 3px solid var(--primary-color);
+        }
+
+        .rank-badge {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        tr:nth-child(1) .rank-badge {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--accent-warning);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.15);
+        }
+
+        tr:nth-child(2) .rank-badge {
+            background: rgba(209, 213, 219, 0.2);
+            color: #d1d5db;
+            border: 1px solid rgba(209, 213, 219, 0.4);
+        }
+
+        tr:nth-child(3) .rank-badge {
+            background: rgba(180, 83, 9, 0.2);
+            color: #b45309;
+            border: 1px solid rgba(180, 83, 9, 0.4);
+        }
+
+        .score-pill {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .score-final {
+            color: #c084fc;
+            background: rgba(168, 85, 247, 0.1);
+            border-color: rgba(168, 85, 247, 0.2);
+        }
+
+        /* Detailed Slide/Card layout */
+        .insights-card {
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.5rem;
+            margin-top: 0.5rem;
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .insights-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .info-block h4 {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            border: 1px solid;
+        }
+
+        .tag-match {
+            background: rgba(16, 185, 129, 0.1);
+            color: #34d399;
+            border-color: rgba(16, 185, 129, 0.2);
+        }
+
+        .tag-missing {
+            background: rgba(239, 68, 68, 0.1);
+            color: #f87171;
+            border-color: rgba(239, 68, 68, 0.2);
+        }
+
+        .justification-box {
+            grid-column: 1 / -1;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+            font-size: 0.9rem;
+            line-height: 1.45;
+        }
+
+        /* Loading Spinner */
+        .loader-overlay {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(11, 12, 16, 0.8);
+            border-radius: 16px;
+            z-index: 10;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(168, 85, 247, 0.2);
+            border-left-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Empty states */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            height: 100%;
+            color: var(--text-secondary);
+            padding: 4rem 1rem;
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-section">
+            <h1>Rooman AI ATS</h1>
+            <p>24-Hour Challenge — Automated Resume Screening Agent</p>
+        </div>
+        <div class="badge-live">
+            Live Mode Ready (Model: {{ model }})
+        </div>
+    </header>
+
+    <main>
+        <!-- Left configuration panel -->
+        <section class="glass-card" style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div class="section-title">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                Screening Settings
+            </div>
+            
+            <form id="screen-form">
+                <div class="form-group">
+                    <label for="job-description">Job Description (JD)</label>
+                    <textarea id="job-description" name="job_description" placeholder="Paste the job requirements here...">{{ default_jd }}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <div class="slider-container">
+                        <div class="slider-header">
+                            <label>LLM Weight (Alpha)</label>
+                            <span class="slider-val" id="alpha-val">0.70</span>
+                        </div>
+                        <input type="range" id="alpha" name="alpha" min="0" max="1" step="0.05" value="0.70">
+                        <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.5rem;">
+                            Higher pulls towards LLM context fit. Lower pulls towards exact keyword match.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Upload Resumes (PDF, DOCX, TXT)</label>
+                    <div class="dropzone" id="upload-zone">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                        <p>Drag and drop resumes here or click to select files</p>
+                        <p style="font-size:0.75rem;">Supports multiple files up to 10+</p>
+                        <input type="file" id="resumes" name="resumes" multiple accept=".pdf,.docx,.txt" style="display: none;">
+                        <span id="file-count"></span>
+                    </div>
+                </div>
+
+                <button type="submit" id="submit-btn">Run Screening Pipeline</button>
+            </form>
+        </section>
+
+        <!-- Right results visualization panel -->
+        <section class="glass-card right-layout" style="position: relative;">
+            <div class="loader-overlay" id="loader">
+                <div class="spinner"></div>
+                <h3 style="font-family: 'Outfit';">Screening Candidates...</h3>
+                <p style="color: var(--text-secondary); font-size: 0.85rem;">Parsing text, calculating similarity and evaluating live LLM matches...</p>
+            </div>
+
+            <div class="section-title">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                Ranked Shortlist
+            </div>
+
+            <!-- Table of candidates -->
+            <div class="table-container" id="results-container">
+                <div class="empty-state">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v12m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    <p>No candidates screened yet. Fill settings and upload resumes to start.</p>
+                </div>
+            </div>
+
+            <!-- Detailed feedback sliding drawer -->
+            <div class="insights-card" id="insights-panel">
+                <h3 id="c-name" style="font-family: 'Outfit'; margin-bottom: 0.25rem;">Candidate Name</h3>
+                <p id="c-email" style="color: var(--primary-color); font-size: 0.85rem; margin-bottom: 1rem;">email@example.com</p>
+                
+                <div class="insights-grid">
+                    <div class="info-block">
+                        <h4>Experience</h4>
+                        <p id="c-exp" style="font-size: 1.1rem; font-weight: 600;">0 Years</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Education</h4>
+                        <p id="c-edu" style="font-size: 0.9rem; line-height: 1.3;">Unknown</p>
+                    </div>
+                    
+                    <div class="info-block">
+                        <h4>Matched Skills</h4>
+                        <div class="badge-container" id="c-matched-skills">
+                            <!-- JS tags -->
+                        </div>
+                    </div>
+                    <div class="info-block">
+                        <h4>Missing Skills</h4>
+                        <div class="badge-container" id="c-missing-skills">
+                            <!-- JS tags -->
+                        </div>
+                    </div>
+
+                    <div class="justification-box">
+                        <h4 style="font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 0.4rem;">Evaluation Justification</h4>
+                        <p id="c-justification">Justification description will appear here.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Update Alpha Slider Value Text
+        const alphaSlider = document.getElementById('alpha');
+        const alphaVal = document.getElementById('alpha-val');
+        alphaSlider.addEventListener('input', (e) => {
+            alphaVal.textContent = parseFloat(e.target.value).toFixed(2);
+        });
+
+        // Setup File Upload dropzone triggers
+        const uploadZone = document.getElementById('upload-zone');
+        const fileInput = document.getElementById('resumes');
+        const fileCountSpan = document.getElementById('file-count');
+
+        uploadZone.addEventListener('click', () => fileInput.click());
+        
+        // Handle drag and drop states
+        ['dragenter', 'dragover'].forEach(eventName => {
+            uploadZone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                uploadZone.classList.add('dragover');
+            }, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            uploadZone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                uploadZone.classList.remove('dragover');
+            }, false);
+        });
+
+        uploadZone.addEventListener('drop', (e) => {
+            const dt = e.dataTransfer;
+            fileInput.files = dt.files;
+            updateFileCount();
+        });
+
+        fileInput.addEventListener('change', () => {
+            updateFileCount();
+        });
+
+        function updateFileCount() {
+            const count = fileInput.files.length;
+            if (count > 0) {
+                fileCountSpan.textContent = `${count} file(s) selected`;
+            } else {
+                fileCountSpan.textContent = '';
+            }
+        }
+
+        // Global candidates list to reference when row is clicked
+        let activeCandidates = [];
+
+        // Screen Form submission handler
+        const form = document.getElementById('screen-form');
+        const loader = document.getElementById('loader');
+        const resultsContainer = document.getElementById('results-container');
+        const insightsPanel = document.getElementById('insights-panel');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (fileInput.files.length === 0) {
+                alert("Please select or drop at least one resume file.");
+                return;
+            }
+
+            loader.style.display = 'flex';
+            insightsPanel.style.display = 'none';
+
+            const formData = new FormData();
+            formData.append('job_description', document.getElementById('job-description').value);
+            formData.append('alpha', alphaSlider.value);
+            
+            for (let i = 0; i < fileInput.files.length; i++) {
+                formData.append('resumes', fileInput.files[i]);
+            }
+
+            try {
+                const response = await fetch('/screen', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    const err = await response.json();
+                    throw new Error(err.detail || 'Failed to screen resumes.');
+                }
+
+                const data = await response.json();
+                activeCandidates = data.candidates;
+                renderShortlist(activeCandidates);
+            } catch (err) {
+                alert(err.message);
+                resultsContainer.innerHTML = `<div class="empty-state"><p style="color:var(--accent-danger)">Error: ${err.message}</p></div>`;
+            } finally {
+                loader.style.display = 'none';
+            }
+        });
+
+        // Renders candidate rows into the table
+        function renderShortlist(candidates) {
+            if (candidates.length === 0) {
+                resultsContainer.innerHTML = `<div class="empty-state"><p>No candidates processed successfully.</p></div>`;
+                return;
+            }
+
+            let html = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Name</th>
+                            <th>Experience</th>
+                            <th>LLM Score</th>
+                            <th>Similarity</th>
+                            <th>Final Score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            candidates.forEach((c, index) => {
+                html += `
+                    <tr onclick="showCandidateDetails(${index})" id="candidate-row-${index}">
+                        <td><span class="rank-badge">${c.rank}</span></td>
+                        <td style="font-weight:600">${c.name}</td>
+                        <td>${parseFloat(c.years_of_experience).toFixed(1)} yrs</td>
+                        <td><span class="score-pill">${c.llm_score}</span></td>
+                        <td><span class="score-pill">${parseFloat(c.similarity_score).toFixed(1)}</span></td>
+                        <td><span class="score-pill score-final">${parseFloat(c.final_score).toFixed(2)}</span></td>
+                    </tr>
+                `;
+            });
+
+            html += `
+                    </tbody>
+                </table>
+            `;
+
+            resultsContainer.innerHTML = html;
+            
+            // Auto-select the rank 1 candidate to show details
+            showCandidateDetails(0);
+        }
+
+        // Details drawer display helper
+        window.showCandidateDetails = function(index) {
+            // Remove previous selections
+            const rows = document.querySelectorAll('tbody tr');
+            rows.forEach(r => r.classList.remove('selected'));
+
+            // Set selected row
+            const selectedRow = document.getElementById(`candidate-row-${index}`);
+            if (selectedRow) selectedRow.classList.add('selected');
+
+            const candidate = activeCandidates[index];
+            if (!candidate) return;
+
+            document.getElementById('c-name').textContent = candidate.name;
+            document.getElementById('c-email').textContent = candidate.email;
+            document.getElementById('c-exp').textContent = `${parseFloat(candidate.years_of_experience).toFixed(1)} Years`;
+            
+            // Education display format
+            const eduText = candidate.education && candidate.education.length > 0 
+                ? candidate.education.join(', ') 
+                : 'Not specified';
+            document.getElementById('c-edu').textContent = eduText;
+
+            // Matched skills badges
+            const matchedContainer = document.getElementById('c-matched-skills');
+            matchedContainer.innerHTML = '';
+            if (candidate.matched_skills && candidate.matched_skills.length > 0) {
+                candidate.matched_skills.forEach(s => {
+                    const tag = document.createElement('span');
+                    tag.className = 'tag tag-match';
+                    tag.textContent = s;
+                    matchedContainer.appendChild(tag);
+                });
+            } else {
+                matchedContainer.innerHTML = '<span style="font-size:0.8rem; color:var(--text-secondary)">None matched</span>';
+            }
+
+            // Missing skills badges
+            const missingContainer = document.getElementById('c-missing-skills');
+            missingContainer.innerHTML = '';
+            if (candidate.missing_skills && candidate.missing_skills.length > 0) {
+                candidate.missing_skills.forEach(s => {
+                    const tag = document.createElement('span');
+                    tag.className = 'tag tag-missing';
+                    tag.textContent = s;
+                    missingContainer.appendChild(tag);
+                });
+            } else {
+                missingContainer.innerHTML = '<span style="font-size:0.8rem; color:var(--text-secondary)">None missing</span>';
+            }
+
+            document.getElementById('c-justification').textContent = candidate.justification;
+            insightsPanel.style.display = 'block';
+        };
+    </script>
+</body>
+</html>
