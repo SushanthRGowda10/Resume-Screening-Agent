@@ -1,0 +1,16 @@
+Carol Analyst
+Email: carol.analyst@example.com
+
+Summary:
+Data Analyst with 2 years of experience analyzing business trends and writing Python script automations. Proficient in database queries and spreadsheet modeling.
+
+Technical Skills:
+Python, Pandas, Django, SQL, Excel, Data Analysis, Git
+
+Education:
+BS in Mathematics, City College, 2023
+
+Experience:
+Data Analyst at BizGroup (2023 - Present)
+- Wrote automated Python scripts with Pandas to clean and process report data.
+- Built simple internal Django tools to visualize sales database metrics using SQL.
